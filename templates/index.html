@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>YouTube Downloader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">▶</div>
+      <h1>YouTube Downloader</h1>
+      <p class="subtitle">Download videos to your device &amp; Photos on iOS</p>
+    </header>
+
+    <main>
+      <!-- URL Input -->
+      <section class="card" id="inputSection">
+        <label for="urlInput" class="label">YouTube URL</label>
+        <div class="input-row">
+          <input
+            type="url"
+            id="urlInput"
+            placeholder="https://www.youtube.com/watch?v=..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            inputmode="url"
+          />
+          <button id="pasteBtn" title="Paste from clipboard">📋</button>
+        </div>
+        <button id="fetchBtn" class="btn btn-primary">Get Video Info</button>
+      </section>
+
+      <!-- Video Info -->
+      <section class="card hidden" id="infoSection">
+        <div class="video-preview">
+          <img id="thumbnail" src="" alt="Thumbnail" />
+          <div class="video-meta">
+            <p id="videoTitle" class="video-title"></p>
+            <p id="videoDuration" class="video-duration"></p>
+          </div>
+        </div>
+
+        <label class="label">Select Quality</label>
+        <div id="formatList" class="format-list"></div>
+
+        <button id="downloadBtn" class="btn btn-download">⬇ Download Video</button>
+      </section>
+
+      <!-- Progress -->
+      <section class="card hidden" id="progressSection">
+        <p class="progress-label" id="progressLabel">Preparing download…</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-detail" id="progressDetail"></p>
+      </section>
+
+      <!-- iOS tip -->
+      <section class="card ios-tip" id="iosTip">
+        <span class="tip-icon">📱</span>
+        <div>
+          <strong>iOS / iPhone tip:</strong> After the video downloads, tap
+          <strong>Share</strong> → <strong>Save Video</strong> to add it to your
+          Photos app. Or tap and hold the video file in Files to share it.
+        </div>
+      </section>
+
+      <!-- Error -->
+      <div class="error-box hidden" id="errorBox"></div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
